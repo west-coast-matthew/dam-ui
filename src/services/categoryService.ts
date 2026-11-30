@@ -1,4 +1,5 @@
 import { ApiError, apiRequest, isApiEnabled } from './apiClient'
+import { randomId } from '../utils/randomId'
 
 // Category service: the categories of one catalog. Any category can hold assets, and every catalog
 // has one default category (where assets without a category go) that can't be deleted or nested.
@@ -162,11 +163,11 @@ const SEEDS: Record<string, Seed[]> = {
 function seed(catalogId: string): CategoryRecord[] {
   // Like the API, every catalog starts with its default category.
   const out: CategoryRecord[] = [
-    { id: crypto.randomUUID(), catalogId, parentId: null, name: 'Default', description: 'Assets without a category.', position: 0, assetCount: 7, isDefault: true },
+    { id: randomId(), catalogId, parentId: null, name: 'Default', description: 'Assets without a category.', position: 0, assetCount: 7, isDefault: true },
   ]
   const walk = (list: Seed[], parentId: string | null, offset: number) =>
     list.forEach((s, i) => {
-      const id = crypto.randomUUID()
+      const id = randomId()
       out.push({ id, catalogId, parentId, name: s.name, description: s.description ?? '', position: i + offset, assetCount: s.assets ?? 0, isDefault: false })
       if (s.children) walk(s.children, id, 0)
     })
@@ -235,7 +236,7 @@ function applyMockChanges(catalogId: string, changes: CategoryChangeSet): Catego
     byId.set(u.id, { ...existing, ...cleanFields(u.name, u.description), parentId: u.parentId, position: u.position })
   }
   const realIds = new Map<string, string>()
-  for (const c of changes.created) realIds.set(c.tempId, crypto.randomUUID())
+  for (const c of changes.created) realIds.set(c.tempId, randomId())
   const resolve = (id: string | null) => (id === null ? null : (realIds.get(id) ?? id))
   for (const c of changes.created) {
     const id = realIds.get(c.tempId)!

@@ -2,6 +2,7 @@ import { ApiError, apiRequest, isApiEnabled } from './apiClient'
 import { recordMockAssets } from './categoryService'
 import { setMockAssetTags, recordMockUploadTags, normalizeTags } from './tagService'
 import { recordMockUpload, type UploadFileType } from './uploadActivityService'
+import { randomId } from '../utils/randomId'
 
 // Asset service. With REACT_APP_API_URL set it calls dam-api's POST /assets (multipart: an "asset"
 // JSON part and the "file") and PUT /assets/{id}; otherwise it emulates the upload with a delay based
@@ -126,7 +127,7 @@ async function mockUpload(asset: AssetCreate, signal?: AbortSignal): Promise<Ass
   recordMockUploadTags(asset.catalogId, tags)
   recordMockUpload(asset.catalogId, asset.categoryId, mockFileType(asset.file))
   return {
-    id: crypto.randomUUID(),
+    id: randomId(),
     catalogId: asset.catalogId,
     originalFilename: asset.file.name,
     fileSize: asset.file.size,

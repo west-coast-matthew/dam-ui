@@ -1,6 +1,7 @@
 import { isApiEnabled } from './apiClient'
 import { searchAssets, type AssetSearchPage, type BrowsedAsset } from './assetBrowseService'
 import { MOCK_ACCOUNT } from './mockCredentials'
+import { randomId } from '../utils/randomId'
 
 // Lightboxes: saved sets of a catalog's assets, in the order the user chose (dam-api spec 009).
 // The API's item, create-from-selection and group download endpoints aren't ready yet, so this
@@ -125,7 +126,7 @@ async function seed(catalogId: string) {
     { title: 'Print candidates', description: '', shared: false, items: items.filter((_, i) => i % 3 === 1).slice(0, 12) },
   ]
   for (const s of samples) {
-    const id = crypto.randomUUID()
+    const id = randomId()
     store.set(id, {
       lightbox: { id, catalogId, userId: MOCK_ACCOUNT.username, title: s.title, description: s.description, shared: s.shared },
       items: s.items,
@@ -186,7 +187,7 @@ export async function createLightbox(input: CreateLightboxInput, options: CallOp
   await mockLatency(options.signal)
   const title = validTitle(input.title)
   const items = newAssets(input.catalogId, [], input.assets ?? [])
-  const id = crypto.randomUUID()
+  const id = randomId()
   const entry: StoredLightbox = {
     lightbox: {
       id,

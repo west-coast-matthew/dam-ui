@@ -1,5 +1,6 @@
 import { INITIAL_WORKSPACES } from '../workspace/workspaces'
 import { ApiError, apiRequest, isApiEnabled } from './apiClient'
+import { randomId } from '../utils/randomId'
 
 // Workspace service. When REACT_APP_API_URL is set it calls dam-api's /workspaces. Otherwise it
 // emulates the API: data lives in memory (reset on reload) and every call waits a random 2-8 seconds
@@ -140,7 +141,7 @@ export async function createWorkspace(input: WorkspaceInput): Promise<WorkspaceR
   await network()
   const data = clean(input)
   assertUniqueName(data.name)
-  const workspace: WorkspaceRecord = { ...data, id: crypto.randomUUID(), createdAt: new Date().toISOString() }
+  const workspace: WorkspaceRecord = { ...data, id: randomId(), createdAt: new Date().toISOString() }
   workspaces = [...workspaces, workspace]
   return copy(workspace)
 }

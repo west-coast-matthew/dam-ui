@@ -1,5 +1,6 @@
 import { ApiError, apiRequest, isApiEnabled } from './apiClient'
 import { mockCategorySnapshot, type CategoryRecord } from './categoryService'
+import { randomId } from '../utils/randomId'
 
 // Upload activity service: recent upload operations, broken down by category. With
 // REACT_APP_API_URL set it calls dam-api's GET /assets/activity/summary; otherwise it builds a
@@ -154,14 +155,14 @@ function seedMockEvents(catalogId: string) {
   plan.forEach(([minutes, count, fileType], i) => {
     const category = withAssets[(i * 3) % Math.max(withAssets.length, 1)]
     if (!category) return
-    mockEvents.push({ catalogId, categoryId: category.id, operationId: crypto.randomUUID(), at: ago(minutes), assetCount: count, fileType })
+    mockEvents.push({ catalogId, categoryId: category.id, operationId: randomId(), at: ago(minutes), assetCount: count, fileType })
   })
 }
 
 /** Mock only: records an upload made by the mock asset service so the panel shows it. */
 export function recordMockUpload(catalogId: string, categoryId: string, fileType: UploadFileType) {
   seedMockEvents(catalogId)
-  mockEvents.push({ catalogId, categoryId, operationId: crypto.randomUUID(), at: new Date(), assetCount: 1, fileType })
+  mockEvents.push({ catalogId, categoryId, operationId: randomId(), at: new Date(), assetCount: 1, fileType })
 }
 
 function pathOf(records: CategoryRecord[], id: string): CategoryRecord[] {

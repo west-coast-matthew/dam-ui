@@ -13,6 +13,7 @@ import {
 } from '../../../components/TreeControl'
 import { mockTree, renameNode } from './mockTree'
 import './CustomComponents.css'
+import { randomId } from '../../../utils/randomId'
 
 const MAX_LOG = 8
 
@@ -43,7 +44,7 @@ export function CustomComponents() {
 
   // The demo applies adds and deletes straight away; a real page would ask first (see the Categories page).
   const onAdd = (parent: TreeNode, type: TreeNodeType) => {
-    const node: TreeNode = { id: crypto.randomUUID(), label: `New ${typeNoun(type)}`, type, ...(type === 'assetBucket' ? { count: 0 } : {}) }
+    const node: TreeNode = { id: randomId(), label: `New ${typeNoun(type)}`, type, ...(type === 'assetBucket' ? { count: 0 } : {}) }
     setTree((prev) => appendTreeNode(prev, parent.id, node))
     record(`onAdd: ${typeNoun(type)} in ${parent.label}`)
   }

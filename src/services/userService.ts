@@ -1,4 +1,5 @@
 import { seedUsers } from './mockUsers'
+import { randomId } from '../utils/randomId'
 
 // User service. For now it emulates the API: data lives in memory (reset on reload) and every
 // call waits a random 2-8 seconds to mimic network latency. Replace the bodies with real requests
@@ -118,7 +119,7 @@ export async function createUser(input: UserInput): Promise<User> {
   assertUniqueEmail(data.email)
   const user: User = {
     ...data,
-    id: `user-${crypto.randomUUID()}`,
+    id: `user-${randomId()}`,
     username: data.email.split('@')[0],
     createdAt: new Date().toISOString(),
   }

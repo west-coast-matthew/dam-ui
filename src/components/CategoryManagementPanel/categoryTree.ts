@@ -1,10 +1,11 @@
 import type { CategoryChangeSet, CategoryRecord } from '../../services/categoryService'
 import { findTreeNode, type TreeNode } from '../TreeControl'
+import { randomId } from '../../utils/randomId'
 
 /** Prefix of ids given to categories that haven't been saved yet. */
 const NEW_PREFIX = 'new-'
 
-export const newCategoryId = () => `${NEW_PREFIX}${crypto.randomUUID()}`
+export const newCategoryId = () => `${NEW_PREFIX}${randomId()}`
 
 /** Builds the category tree from the API's flat list. The default category is locked (no delete or drag). */
 export function toTree(records: CategoryRecord[]): TreeNode[] {
