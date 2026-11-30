@@ -9,8 +9,13 @@
   overflow: hidden;
 }
 
+.cm-target {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
 .cm-catalog {
-  min-width: 12rem;
+  max-width: 24rem;
 }
 
 .cm-header {
@@ -126,6 +131,7 @@
 
 @media (max-width: 720px) {
   .cm-header,
+  .cm-target,
   .cm-body {
     padding-left: 16px;
     padding-right: 16px;
