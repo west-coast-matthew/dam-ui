@@ -20,3 +20,4 @@ export const InitializeIcon = () => <Icon d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 
 export const CollapseIcon = () => <Icon d="M15 18l-6-6 6-6M20 4v16" />
 export const ExpandIcon = () => <Icon d="M9 18l6-6-6-6M4 4v16" />
 export const CategoriesIcon = () => <Icon d="M3 4h7v6H3zM14 14h7v6h-7zM6.5 10v7H14M10 7h4.5v7" />
+export const CatalogsIcon = () => <Icon d="M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1zM4 8h8" />

@@ -42,6 +42,11 @@ Client-only state: the browse panel keeps its view, page size, Recents history a
 in a zustand store persisted to localStorage (`src/components/AssetExplorerPanel/browseStore.ts`). Pages
 can collapse the left menu through `useLayout()` (`src/layout/LayoutContext.ts`).
 
+Catalogs (spec 028): `/catalogs` (`CatalogManagementPanel`) lists the current workspace's catalogs and creates,
+edits and deletes them through `catalogService` (`/catalogs`; the API refuses to delete one with assets or
+lightboxes). Saves invalidate `['catalogs']`. The category page always shows its catalog selector;
+`/categories?catalog=<id>` opens it on that catalog.
+
 Selection and lightboxes (spec 027, in `src/components/Lightbox/`):
 - `selectionStore.ts` is the selection set (the "cart"): `BrowsedAsset` snapshots per catalog, in the order
   added, persisted to localStorage (`dam-ui.selection`, dates revived on load). It also holds the current

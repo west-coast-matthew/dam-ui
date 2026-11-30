@@ -161,9 +161,11 @@ const SEEDS: Record<string, Seed[]> = {
 }
 
 function seed(catalogId: string): CategoryRecord[] {
-  // Like the API, every catalog starts with its default category.
+  // Like the API, every catalog starts with its default category. Only the sample catalogs (whose ids
+  // look like 'workspace:name') have assets in it; one the user created starts empty.
+  const assetCount = catalogId.includes(':') ? 7 : 0
   const out: CategoryRecord[] = [
-    { id: randomId(), catalogId, parentId: null, name: 'Default', description: 'Assets without a category.', position: 0, assetCount: 7, isDefault: true },
+    { id: randomId(), catalogId, parentId: null, name: 'Default', description: 'Assets without a category.', position: 0, assetCount, isDefault: true },
   ]
   const walk = (list: Seed[], parentId: string | null, offset: number) =>
     list.forEach((s, i) => {
@@ -285,6 +287,11 @@ export function mockCategorySnapshot(catalogId: string): CategoryRecord[] {
 export function recordMockAssets(catalogId: string, categoryId: string, count: number) {
   const category = categoriesOf(catalogId).find((c) => c.id === categoryId)
   if (category) category.assetCount += count
+}
+
+/** Mock only: forgets a deleted catalog's categories. */
+export function dropMockCatalog(catalogId: string) {
+  store.delete(catalogId)
 }
 
 // ---- Public API ----

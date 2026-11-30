@@ -3,7 +3,7 @@ import { Outlet } from 'react-router'
 import { useAuth } from '../auth/useAuth'
 import { useLogout } from '../auth/useLogout'
 import { SideNav, type SideNavItem } from '../components/SideNav'
-import { AssetsIcon, CategoriesIcon, DashboardIcon, InitializeIcon, LightboxIcon, UsersIcon, WorkspacesIcon } from '../components/SideNav/icons'
+import { AssetsIcon, CatalogsIcon, CategoriesIcon, DashboardIcon, InitializeIcon, LightboxIcon, UsersIcon, WorkspacesIcon } from '../components/SideNav/icons'
 import { TitleBar } from '../components/TitleBar'
 import { LayoutContext } from './LayoutContext'
 import './AppLayout.css'
@@ -14,6 +14,7 @@ const NAV_ITEMS: SideNavItem[] = [
   { to: '/dashboard', label: 'Dashboard', icon: <DashboardIcon /> },
   { to: '/users', label: 'User management', icon: <UsersIcon /> },
   { to: '/workspaces', label: 'Workspaces', icon: <WorkspacesIcon /> },
+  { to: '/catalogs', label: 'Catalogs', icon: <CatalogsIcon /> },
   { to: '/categories', label: 'Categories', icon: <CategoriesIcon /> },
   { to: '/lightboxes', label: 'Lightboxes', icon: <LightboxIcon /> },
   { to: '/assets', label: 'Asset management', icon: <AssetsIcon /> },
