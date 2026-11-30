@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import type { CatalogRecord } from '../../services/catalogService'
 import { useWorkspace } from '../../workspace/useWorkspace'
 import { ErrorState } from '../ErrorState'
@@ -59,9 +60,13 @@ interface CatalogChooserProps {
 
 function CatalogChooser({ workspaceId, workspaceName, className }: CatalogChooserProps) {
   const catalogs = useCatalogList(workspaceId)
-  const [chosenId, setChosenId] = useState<string | null>(null)
+  // The Catalogs page links here with ?catalog=<id>; that catalog is chosen first.
+  const [params] = useSearchParams()
+  const [chosenId, setChosenId] = useState<string | null>(() => params.get('catalog'))
   const list = catalogs.data ?? []
   const catalog = list.find((c) => c.id === chosenId) ?? list[0]
+  // Settle on the catalog shown, so a refreshed list with a new first catalog doesn't switch away from it.
+  if (catalog && catalog.id !== chosenId) setChosenId(catalog.id)
   const cardClass = `cm-card${className ? ` ${className}` : ''}`
 
   if (catalogs.isError && !catalogs.data) {
@@ -78,7 +83,7 @@ function CatalogChooser({ workspaceId, workspaceName, className }: CatalogChoose
       <section className={cardClass} aria-label="Categories">
         <div className="cm-body">
           {catalogs.data
-            ? <p className="cm-help">{workspaceName} has no catalogs yet, so there are no categories to manage.</p>
+            ? <p className="cm-help">{workspaceName} has no catalogs yet, so there are no categories to manage. <Link to="/catalogs">Create a catalog</Link> first.</p>
             : <LoadingState size="sm" label="Loading catalogs…" />}
         </div>
       </section>
@@ -210,12 +215,6 @@ function CategoryEditor({ catalog, catalogs, onCatalogChange, className }: Categ
           </p>
         </div>
         <div className="cm-actions">
-          {catalogs.length > 1 && (
-            <Select aria-label="Catalog" className="cm-catalog" value={catalog.id} disabled={dirty || busy}
-              title={dirty ? 'Save or cancel your changes before switching catalog.' : undefined}
-              options={catalogs.map((c) => ({ value: c.id, label: c.name }))}
-              onChange={(e) => onCatalogChange(e.target.value)} />
-          )}
           <Button variant="ghost" icon={<PlusIcon />} disabled={!tree || busy}
             onClick={() => setAdding({ parent: null })}>
             New category
@@ -224,6 +223,13 @@ function CategoryEditor({ catalog, catalogs, onCatalogChange, className }: Categ
           <Button disabled={!dirty} loading={busy} onClick={saveChanges}>{busy ? 'Saving…' : 'Save changes'}</Button>
         </div>
       </header>
+
+      <div className="cm-target">
+        <Select label="Catalog" className="cm-catalog" value={catalog.id} disabled={dirty || busy}
+          hint={dirty && !busy ? 'Save or cancel your changes before switching catalog.' : undefined}
+          options={catalogs.map((c) => ({ value: c.id, label: c.name }))}
+          onChange={(e) => onCatalogChange(e.target.value)} />
+      </div>
 
       {notice && (
         <div className={`cm-notice cm-notice--${notice.tone}`} role={notice.tone === 'warning' ? 'alert' : 'status'}>
